@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0A0E1A;
+  color: #F1F5F9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,0.4); }
+
+/* ─── Animations ───── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,191,166,0.1); }
+  50% { box-shadow: 0 0 30px rgba(0,191,166,0.25); }
+}
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.fade-in-up { animation: fadeInUp 0.5s ease forwards; }
+.fade-in-up-delay-1 { animation: fadeInUp 0.5s ease 0.1s forwards; opacity: 0; }
+.fade-in-up-delay-2 { animation: fadeInUp 0.5s ease 0.2s forwards; opacity: 0; }
+.fade-in-up-delay-3 { animation: fadeInUp 0.5s ease 0.3s forwards; opacity: 0; }
+
+/* ─── Glass Card ───── */
+.glass-card {
+  background: linear-gradient(145deg, rgba(17,24,39,0.8) 0%, rgba(17,24,39,0.5) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(148,163,184,0.08);
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+.glass-card:hover {
+  border-color: rgba(0,191,166,0.2);
+  box-shadow: 0 8px 32px rgba(0,191,166,0.1);
+}
+
+/* ─── KPI Card ───── */
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00BFA6, #7C4DFF);
+  background-size: 200% 100%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* ─── Status chips ───── */
+.status-completed, .status-passed, .status-delivered, .status-paid, .status-active, .status-approved {
+  color: #10B981 !important; background: rgba(16,185,129,0.12) !important;
+}
+.status-in-progress, .status-processing, .status-shipped, .status-partial, .status-under_review {
+  color: #3B82F6 !important; background: rgba(59,130,246,0.12) !important;
+}
+.status-pending, .status-planned, .status-confirmed, .status-unpaid, .status-draft, .status-initiated {
+  color: #F59E0B !important; background: rgba(245,158,11,0.12) !important;
+}
+.status-failed, .status-rejected, .status-on-hold, .status-cancelled, .status-overdue {
+  color: #EF4444 !important; background: rgba(239,68,68,0.12) !important;
+}
+.status-open, .status-investigating { color: #8B5CF6 !important; background: rgba(139,92,246,0.12) !important; }
+
+/* ─── Login Background ───── */
+.login-bg {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 20% 50%, rgba(0,191,166,0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(124,77,255,0.1) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 80%, rgba(59,130,246,0.08) 0%, transparent 50%),
+              #0A0E1A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Dashboard grid ───── */
+.dashboard-grid { display: grid; gap: 24px; }
+.dashboard-grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.dashboard-grid-3 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.dashboard-grid-2 { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+
+/* ─── Chart container ───── */
+.chart-container {
+  background: linear-gradient(145deg, rgba(17,24,39,0.9) 0%, rgba(17,24,39,0.6) 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(148,163,184,0.08);
+  padding: 24px;
+}
+
+/* ─── Logo pulse ───── */
+.logo-pulse { animation: pulse-glow 3s ease-in-out infinite; border-radius: 12px; }
+
+/* ─── Responsive ───── */
+@media (max-width: 900px) {
+  .dashboard-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-grid-3, .dashboard-grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .dashboard-grid-4 { grid-template-columns: 1fr; }
+}
